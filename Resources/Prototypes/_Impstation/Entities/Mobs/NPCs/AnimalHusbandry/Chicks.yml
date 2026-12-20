@@ -23,3 +23,21 @@
   - type: ImpInfant
     growthTime: 240
     nextStage: MobChicken2
+
+- type: entity
+  name: chick
+  parent: MobHenChick
+  id: MobHenChickGold
+  description: Watch where you walk!
+  components:
+  - type: Grammar
+    attributes:
+      gender: female
+  - type: ImpInfant
+    growthTime: 240
+    nextStage: MobChickenGolden
+  - type: Sprite
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      state: chick
+      sprite: _Impstation/Mobs/Animals/Livestock/Chickens/Chicks/hen-golden-chick.rsi

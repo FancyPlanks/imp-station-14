@@ -15,3 +15,16 @@
   - type: Gestating
     deleteSelfOnSpawn: true
     entityToSpawn: MobHenChickBrahma
+
+- type: entity
+  id: FoodEggChickenGoldFertilized
+  parent: FoodEggChickenFertilized
+  suffix: Fertilized, Golden Hen 
+  components: 
+  - type: Gestating
+    deleteSelfOnSpawn: true
+    entityToSpawn: MobHenChickGold
+  - type: Sprite
+    sprite: _Impstation/Objects/Consumable/Food/Ingredients/Eggs/hen-golden.rsi
+  - type: Icon
+    sprite: _Impstation/Objects/Consumable/Food/Ingredients/Eggs/hen-golden.rsi

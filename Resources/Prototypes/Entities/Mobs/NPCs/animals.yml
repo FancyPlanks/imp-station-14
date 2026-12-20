@@ -313,6 +313,7 @@
   - type: Grammar
     attributes:
       gender: female    
+  - type: TrackFoodsEaten
   # imp edit end
 
 - type: entity
@@ -386,13 +387,13 @@
   components:
   # Imp Edit Start
   - type: Sprite
-    sprite: _Impstation/Objects/Consumable/Food/Ingredients/eggs.rsi
+    sprite: _Impstation/Objects/Consumable/Food/Ingredients/Eggs/hen-egg.rsi
     layers:
-      - state: henEgg
+      - state: icon
         map: [ "enum.DamageStateVisualLayers.Base" ]
   - type: Icon
-    state: henEgg
-    sprite: _Impstation/Objects/Consumable/Food/Ingredients/eggs.rsi
+    state: icon
+    sprite: _Impstation/Objects/Consumable/Food/Ingredients/Eggs/hen-egg.rsi
   - type: Gestating
     deleteSelfOnSpawn: true
     entityToSpawn: MobHenChick
@@ -405,7 +406,7 @@
   - type: RandomSprite
     available:
       - enum.DamageStateVisualLayers.Base:
-          henEgg: ""
+          icon: ""
   #- type: Timer
   #- type: TimedSpawner
   #  prototypes:
