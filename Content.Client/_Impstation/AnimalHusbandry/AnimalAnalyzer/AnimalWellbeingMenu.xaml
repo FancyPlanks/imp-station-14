@@ -1,0 +1,87 @@
+﻿<animalAnalyzer:AnimalWellbeingMenu
+    xmlns="https://spacestation14.io"
+    xmlns:animalAnalyzer="clr-namespace:Content.Client._Impstation.AnimalHusbandry.AnimalAnalyzer"
+    xmlns:graphics="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client">
+    <BoxContainer
+        Orientation="Horizontal"
+        VerticalExpand="True"
+        HorizontalExpand="True"
+        Margin="5"
+        HorizontalAlignment="Center">
+        <BoxContainer
+            Orientation="Vertical"
+            VerticalExpand="True"
+            MinWidth="250"
+            Margin="0 5 0 5">
+            <BoxContainer
+                Orientation="Horizontal"
+                VerticalExpand="True"
+                MinWidth="250"
+                Margin="0 5 0 5">
+                <PanelContainer
+                    VerticalExpand="True"
+                    HorizontalExpand="True">
+                    <PanelContainer.PanelOverride>
+                        <graphics:StyleBoxFlat
+                            BackgroundColor="#2e2e33"
+                            BorderColor="#ffffff"
+                            BorderThickness="1"/>
+                    </PanelContainer.PanelOverride>
+                    <BoxContainer
+                        Margin="2"
+                        Orientation="Vertical"
+                        VerticalExpand="True"
+                        HorizontalExpand="True">
+                        <Label Name="LabelGender"/>
+                        <Label Name="LabelAge"/>
+                    </BoxContainer>
+                </PanelContainer>
+            </BoxContainer>
+            <BoxContainer
+                Name="ContainerReproInfo"
+                Orientation="Horizontal"
+                VerticalExpand="True"
+                MinWidth="250"
+                Margin="0 5 0 5">
+                <PanelContainer
+                    VerticalExpand="True"
+                    HorizontalExpand="True">
+                    <PanelContainer.PanelOverride>
+                        <graphics:StyleBoxFlat
+                            BackgroundColor="#2e2e33"
+                            BorderColor="#ffffff"
+                            BorderThickness="1"/>
+                    </PanelContainer.PanelOverride>
+                    <BoxContainer
+                        Margin="2"
+                        Orientation="Vertical"
+                        VerticalExpand="True"
+                        HorizontalExpand="True">
+                        <Label Name="Label"/>
+                        <Label Text="{Loc 'analyzer-tab-compatible-breeds'}"/>
+                        <BoxContainer
+                            Name="ContainerCompatibleBreeds"
+                            Margin="10 0 0 0">
+
+                        </BoxContainer>
+                    </BoxContainer>
+                </PanelContainer>
+            </BoxContainer>
+        </BoxContainer>
+        <BoxContainer
+            Orientation="Vertical"
+            VerticalExpand="True"
+            HorizontalExpand="True"
+            VerticalAlignment="Top"
+            HorizontalAlignment="Center">
+            <EntityPrototypeView
+                Name="OffspringSprite"
+                OverrideDirection="South"
+                Scale="4 4"
+                SetSize="128 128"
+                HorizontalAlignment="Center"/>
+            <Label Name="LabelOffspringName"/>
+            <Label Name="LabelTimeRemaining"/>
+        </BoxContainer>
+    </BoxContainer>
+</animalAnalyzer:AnimalWellbeingMenu>

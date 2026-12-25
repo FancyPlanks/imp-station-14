@@ -314,6 +314,7 @@
     attributes:
       gender: female    
   - type: TrackFoodsEaten
+  - type: Animal
   # imp edit end
 
 - type: entity

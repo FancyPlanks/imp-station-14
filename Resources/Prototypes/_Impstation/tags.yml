@@ -7,6 +7,9 @@
   id: Aloe
 
 - type: Tag
+  id: AnimalAnalyzer
+
+- type: Tag
   id: AnomalocaridClaw
 
 - type: Tag
