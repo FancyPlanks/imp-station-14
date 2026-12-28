@@ -595,6 +595,11 @@ public abstract partial class SharedStunSystem
 
         RemComp<KnockedDownComponent>(entity);
 
+        // Imp Start
+        var ev = new StandUpSuccessEvent();
+        RaiseLocalEvent(entity, ref ev);
+        // Imp End
+
         _adminLogger.Add(LogType.Stamina, LogImpact.Medium, $"{ToPrettyString(entity):user} has stood up from knockdown.");
     }
 

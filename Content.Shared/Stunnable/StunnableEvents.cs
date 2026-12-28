@@ -61,6 +61,13 @@ public record struct StandUpAttemptEvent(bool Autostand)
 }
 
 /// <summary>
+///     Impstation Addition <br/>
+///     Fired by the <see cref="SharedStunSystem"/> system when an entity successfully stands up.
+/// </summary>
+[ByRefEvent]
+public record struct StandUpSuccessEvent();
+
+/// <summary>
 /// Raises the default DoAfterTime for a stand-up attempt for other components to modify it.
 /// </summary>
 /// <param name="DoAfterTime"></param>

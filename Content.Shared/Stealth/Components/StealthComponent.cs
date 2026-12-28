@@ -79,6 +79,13 @@ public sealed partial class StealthComponent : Component
     ///</summary>
     [DataField]
     public bool UseAltShader;
+
+    /// <summary>
+    ///     Impstation Edit. <br/>
+    ///     Sets whether the entity needs to be laying down for stealth to work.
+    /// </summary>
+    [DataField, ViewVariables(VVAccess.ReadWrite)]
+    public bool RequireProne = false;
 }
 
 [Serializable, NetSerializable]

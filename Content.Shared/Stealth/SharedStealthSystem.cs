@@ -2,6 +2,7 @@ using Content.Shared.Examine;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Stealth.Components;
+using Content.Shared.Stunnable; // Imp add
 using Robust.Shared.GameStates;
 using Robust.Shared.Timing;
 
@@ -25,6 +26,11 @@ public abstract class SharedStealthSystem : EntitySystem
         SubscribeLocalEvent<StealthComponent, ExamineAttemptEvent>(OnExamineAttempt);
         SubscribeLocalEvent<StealthComponent, ExaminedEvent>(OnExamined);
         SubscribeLocalEvent<StealthComponent, MobStateChangedEvent>(OnMobStateChanged);
+
+        // Imp Start
+        SubscribeLocalEvent<StealthComponent, KnockedDownEvent>(OnStartCrawl);
+        SubscribeLocalEvent<StealthComponent, StandUpSuccessEvent>(OnStandUp);
+        // Imp End
     }
 
     private void OnExamineAttempt(EntityUid uid, StealthComponent component, ExamineAttemptEvent args)
@@ -241,4 +247,36 @@ public abstract class SharedStealthSystem : EntitySystem
 
         Dirty(uid, component);
     }
+
+    // Imp Start
+
+    /// <summary>
+    ///     Called when an entity lays down so we can enable the stealth. <br/>
+    ///     This will only do anything if <see cref="StealthComponent.RequireProne"/> is true.
+    /// </summary>
+    /// <param name="entity">The entity going stealth mode.</param>
+    /// <param name="args">Our event.</param>
+    private void OnStartCrawl(Entity<StealthComponent> entity, ref KnockedDownEvent args)
+    {
+        if (!entity.Comp.RequireProne)
+            return;
+
+        SetEnabled(entity.Owner, true, entity.Comp);
+    }
+
+    /// <summary>
+    ///     Called when an entity stands up so we can disable the stealth. <br/>
+    ///     This will only do anything if <see cref="StealthComponent.RequireProne"/> is true.
+    /// </summary>
+    /// <param name="entity">The entity going stealth mode.</param>
+    /// <param name="args">Our event.</param>
+    private void OnStandUp(Entity<StealthComponent> entity, ref StandUpSuccessEvent args)
+    {
+        if (!entity.Comp.RequireProne)
+            return;
+
+        SetEnabled(entity.Owner, false, entity.Comp);
+    }
+
+    // Imp End
 }
